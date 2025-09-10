@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diseño de Chat - Tailwind</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Pequeñas personalizaciones */
+    .chat-scroll {
+      scrollbar-width: thin;
+    }
+    .chat-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(100,116,139,.4); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+  <div class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl h-[80vh] bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-3">
+
+      <!-- Lista de conversaciones / sidebar -->
+      <aside class="hidden md:flex flex-col border-r border-gray-200 dark:border-gray-700 p-4 gap-4 md:col-span-1">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold">Chats</h2>
+          <button id="themeToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+            🌓
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
+          <img src="https://i.pravatar.cc/40?img=12" alt="avatar" class="w-10 h-10 rounded-full" />
+          <div>
+            <div class="font-medium">Fernando</div>
+            <div class="text-sm text-gray-500 dark:text-gray-300">En línea</div>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-auto space-y-2">
+          <!-- Items de ejemplo -->
+          <button class="w-full text-left p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+            <div class="flex items-center justify-between">
+              <span class="font-medium">Proyecto Biblioteca</span>
+              <span class="text-xs text-gray-400">10:23</span>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-300 truncate">Estado: diseño de UI listo</p>
+          </button>
+
+          <button class="w-full text-left p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+            <div class="flex items-center justify-between">
+              <span class="font-medium">Grupo FNI</span>
+              <span class="text-xs text-gray-400">09:12</span>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-300 truncate">¿Subes los archivos?</p>
+          </button>
+        </div>
+
+        <div class="pt-2">
+          <input id="search" type="text" placeholder="Buscar chats..." class="w-full p-2 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600" />
+        </div>
+      </aside>
+
+      <!-- Área de chat principal -->
+      <main class="flex flex-col md:col-span-2">
+        <!-- Header -->
+        <header class="flex items-center gap-3 p-4 border-b border-gray-200 dark:border-gray-700">
+          <img src="https://i.pravatar.cc/48?img=47" alt="avatar" class="w-12 h-12 rounded-full" />
+          <div class="flex-1">
+            <h3 class="font-semibold">Nombre del contacto</h3>
+            <div class="text-sm text-gray-500 dark:text-gray-300">Última vez hace 2 horas</div>
+          </div>
+          <div class="hidden sm:flex gap-2">
+            <button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">📞</button>
+            <button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">📎</button>
+            <button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">ℹ️</button>
+          </div>
+        </header>
+
+        <!-- Mensajes -->
+        <section id="messages" class="flex-1 p-6 overflow-y-auto chat-scroll space-y-4 bg-gradient-to-b from-transparent to-gray-50 dark:to-gray-800">
+
+          <!-- Mensaje recibido -->
+          <div class="flex items-start gap-3">
+            <img src="https://i.pravatar.cc/36?img=32" alt="a" class="w-9 h-9 rounded-full mt-1" />
+            <div>
+              <div class="bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 px-4 py-2 rounded-2xl rounded-tl-none max-w-[70%]">Hola, ¿cómo va el diseño?</div>
+              <div class="text-xs text-gray-400 mt-1">09:05</div>
+            </div>
+          </div>
+
+          <!-- Mensaje enviado -->
+          <div class="flex items-start gap-3 justify-end">
+            <div class="text-right">
+              <div class="inline-block bg-blue-600 text-white px-4 py-2 rounded-2xl rounded-tr-none max-w-[70%]">Bien, ya está la estructura en Tailwind. ¿Quieres prototipo?</div>
+              <div class="text-xs text-gray-400 mt-1">09:07</div>
+            </div>
+            <img src="https://i.pravatar.cc/36?img=5" alt="me" class="w-9 h-9 rounded-full mt-1" />
+          </div>
+
+        </section>
+
+        <!-- Input -->
+        <form id="form" class="p-4 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center gap-3">
+          <button type="button" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">➕</button>
+          <input id="inputMessage" autocomplete="off" class="flex-1 p-3 rounded-xl bg-gray-100 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 focus:outline-none" placeholder="Escribe un mensaje..." />
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl">Enviar</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Toggle tema oscuro/claro
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Enviar mensajes (simulación)
+    const form = document.getElementById('form');
+    const input = document.getElementById('inputMessage');
+    const messages = document.getElementById('messages');
+
+    function scrollToBottom() {
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex items-start gap-3 justify-end';
+      wrapper.innerHTML = `
+        <div class="text-right">
+          <div class="inline-block bg-blue-600 text-white px-4 py-2 rounded-2xl rounded-tr-none max-w-[70%]">${escapeHtml(text)}</div>
+          <div class="text-xs text-gray-400 mt-1">Ahora</div>
+        </div>
+        <img src="https://i.pravatar.cc/36?img=5" alt="me" class="w-9 h-9 rounded-full mt-1" />
+      `;
+
+      messages.appendChild(wrapper);
+      input.value = '';
+      scrollToBottom();
+    });
+
+    function escapeHtml(unsafe) {
+      return unsafe
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/\'/g, "&#039;");
+    }
+
+    // Auto scroll initial
+    scrollToBottom();
+  </script>
+</body>
+</html>
